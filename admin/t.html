@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- <div class="container"> -->
+   
+        <!-- Main Content -->
+        <div class="main-content" id="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="search-container">
+                    <input type="text" placeholder="Search here...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="header-right">
+                    <div class="header-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="header-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="User">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1>Dashboard</h1>
+                    
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-container">
+                    <div class="stat-card blue">
+                        <div class="stat-info">
+                            <h3>Total Sales</h3>
+                            <h2>$10K</h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card teal">
+                        <div class="stat-info">
+                            <h3>Revenue</h3>
+                            <h2>$20K</h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card yellow">
+                        <div class="stat-info">
+                            <h3>Orders</h3>
+                            <h2>150</h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card red">
+                        <div class="stat-info">
+                            <h3>Medicine instock</h3>
+                            <h2>25</h2>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Total Sale</h3>
+                            <div class="chart-actions">
+                                <span class="period">Weekly</span>
+                                
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Inventory</h3>
+                            <div class="chart-actions">
+                                <span class="period">Weekly</span>
+                                <i class="fas fa-ellipsis-h"></i>
+                            </div>
+                        </div>
+                        <div class="chart-body donut-container">
+                            <canvas id="donutChart"></canvas>
+                            <div class="donut-center">
+                                <h4>Total Items</h4>
+                                <p>1,250 items</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Payments Table -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Recent Orders</h3>
+                        <button class="view-all">View All</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer Name</th>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Smith</td>
+                                    <td>12345678</td>
+                                    <td>12/01/2023</td>
+                                    <td>150</td>
+                                    
+                                </tr>
+                                <tr>
+                                    <td>Sarah Johnson</td>
+                                    <td>87654321</td>
+                                    <td>12/01/2023</td>
+                                    <td>250</td>
+                                    
+                                </tr>
+                                <tr>
+                                    <td>Michael Brown</td>
+                                    <td>23456789</td>
+                                    <td>11/30/2023</td>
+                                    <td>$350</td>
+                                    
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- </div> -->
+
+   
+</body>
+<script src="script.js"></script>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Management</title>
+    <link rel="stylesheet" href="order-management.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="order-container">
+        <div class="order-header">
+            <h2>Order Management</h2>
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Search orders...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <button class="export-btn"><i class="fas fa-download"></i> Export</button>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Date Range:</label>
+                    <div class="date-inputs">
+                        <input type="date" placeholder="From">
+                        <span>to</span>
+                        <input type="date" placeholder="To">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label>Status:</label>
+                    <select>
+                        <option value="">All Statuses</option>
+                        <option value="pending">Accepted</option>
+                        <option value="processing">Pending</option>
+                
+                    </select>
+                </div>
+                
+                <button class="filter-btn">Apply Filters</button>
+            </div>
+        </div>
+
+       
+        <div class="table-container">
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th>
+                            <input type="checkbox" id="select-all">
+                        </th>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="order-checkbox">
+                        </td>
+                        <td>#ORD-2305</td>
+                        <td>
+                            <div class="customer-info">
+                                <img src="https://via.placeholder.com/40" alt="Customer">
+                                <div>
+                                    <h4>John Smith</h4>
+                                    <span>john.smith@example.com</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>May 15, 2023<br><span class="time-text">10:30 AM</span></td>
+                        <td>
+                            <div class="order-items">
+                                <span class="item-count">3 items</span>
+                                <div class="item-preview">
+                                    <img src="https://via.placeholder.com/30" alt="Product">
+                                    <img src="https://via.placeholder.com/30" alt="Product">
+                                    <span>+1</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>$128.50</td>
+                       
+                        <td><span class="status-badge status-delivered">Delivered</span></td>
+                        <td>
+                            <div class="actions">
+                                <button class="view-btn" title="View Details"><i class="fas fa-eye"></i></button>
+                                <button class="edit-btn" title="Edit Order"><i class="fas fa-edit"></i></button>
+                                <button class="more-btn" title="More Options"><i class="fas fa-ellipsis-v"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="order-checkbox">
+                        </td>
+                        <td>#ORD-2304</td>
+                        <td>
+                            <div class="customer-info">
+                                <img src="https://via.placeholder.com/40" alt="Customer">
+                                <div>
+                                    <h4>Sarah Johnson</h4>
+                                    <span>sarah.j@example.com</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>May 14, 2023<br><span class="time-text">3:45 PM</span></td>
+                        <td>
+                            <div class="order-items">
+                                <span class="item-count">2 items</span>
+                                <div class="item-preview">
+                                    <img src="https://via.placeholder.com/30" alt="Product">
+                                    <img src="https://via.placeholder.com/30" alt="Product">
+                                </div>
+                            </div>
+                        </td>
+                        <td>$75.20</td>
+                        
+                        <td><span class="status-badge status-shipped">Shipped</span></td>
+                        <td>
+                            <div class="actions">
+                                <button class="view-btn" title="View Details"><i class="fas fa-eye"></i></button>
+                                <button class="edit-btn" title="Edit Order"><i class="fas fa-edit"></i></button>
+                                <button class="more-btn" title="More Options"><i class="fas fa-ellipsis-v"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="order-checkbox">
+                        </td>
+                        <td>#ORD-2303</td>
+                        <td>
+                            <div class="customer-info">
+                                <img src="https://via.placeholder.com/40" alt="Customer">
+                                <div>
+                                    <h4>Michael Brown</h4>
+                                    <span>michael.b@example.com</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>May 14, 2023<br><span class="time-text">11:20 AM</span></td>
+                        <td>
+                            <div class="order-items">
+                                <span class="item-count">5 items</span>
+                                <div class="item-preview">
+                                    <img src="https://via.placeholder.com/30" alt="Product">
+                                    <img src="https://via.placeholder.com/30" alt="Product">
+                                    <span>+3</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>$215.75</td>
+                        
+                        <td><span class="status-badge status-pending">Pending</span></td>
+                        <td>
+                            <div class="actions">
+                                <button class="view-btn" title="View Details"><i class="fas fa-eye"></i></button>
+                                <button class="edit-btn" title="Edit Order"><i class="fas fa-edit"></i></button>
+                                <button class="more-btn" title="More Options"><i class="fas fa-ellipsis-v"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="order-checkbox">
+                        </td>
+                        <td>#ORD-2302</td>
+                        <td>
+                            <div class="customer-info">
+                                <img src="https://via.placeholder.com/40" alt="Customer">
+                                <div>
+                                    <h4>Emily Davis</h4>
+                                    <span>emily.d@example.com</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>May 13, 2023<br><span class="time-text">9:15 AM</span></td>
+                        <td>
+                            <div class="order-items">
+                                <span class="item-count">1 item</span>
+                                <div class="item-preview">
+                                    <img src="https://via.placeholder.com/30" alt="Product">
+                                </div>
+                            </div>
+                        </td>
+                        <td>$42.99</td>
+                        
+                        <td><span class="status-badge status-pending">Pending</span></td>
+                        <td>
+                            <div class="actions">
+                                <button class="view-btn" title="View Details"><i class="fas fa-eye"></i></button>
+                                <button class="edit-btn" title="Edit Order"><i class="fas fa-edit"></i></button>
+                                <button class="more-btn" title="More Options"><i class="fas fa-ellipsis-v"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="order-checkbox">
+                        </td>
+                        <td>#ORD-2301</td>
+                        <td>
+                            <div class="customer-info">
+                                <img src="https://via.placeholder.com/40" alt="Customer">
+                                <div>
+                                    <h4>Robert Wilson</h4>
+                                    <span>robert.w@example.com</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>May 12, 2023<br><span class="time-text">4:50 PM</span></td>
+                        <td>
+                            <div class="order-items">
+                                <span class="item-count">4 items</span>
+                                <div class="item-preview">
+                                    <img src="https://via.placeholder.com/30" alt="Product">
+                                    <img src="https://via.placeholder.com/30" alt="Product">
+                                    <span>+2</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>$189.30</td>
+                        
+                        <td><span class="status-badge status-delivered">Delivered</span></td>
+                        <td>
+                            <div class="actions">
+                                <button class="view-btn" title="View Details"><i class="fas fa-eye"></i></button>
+                                <button class="edit-btn" title="Edit Order"><i class="fas fa-edit"></i></button>
+                                <button class="more-btn" title="More Options"><i class="fas fa-ellipsis-v"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <div class="bulk-actions">
+                <select>
+                    <option value="">Bulk Actions</option>
+                    <option value="mark-processing">Mark as Processing</option>
+                    <option value="mark-shipped">Mark as Shipped</option>
+                    <option value="mark-delivered">Mark as Delivered</option>
+                    <option value="mark-cancelled">Mark as Cancelled</option>
+                </select>
+                <button class="apply-btn">Apply</button>
+            </div>
+            <div class="pagination">
+                <span class="page-info">Showing 1-5 of 248 orders</span>
+                <div class="page-buttons">
+                    <button class="page-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">...</button>
+                    <button class="page-btn">50</button>
+                    <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="modal" id="orderDetailsModal">
+        <div class="modal-content order-details-modal">
+            <div class="modal-header">
+                <h3>Order #ORD-2305</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="order-details-grid">
+                    <div class="order-info-section">
+                        <h4>Order Information</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Order Date:</span>
+                                <span class="info-value">May 15, 2023 10:30 AM</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Order Status:</span>
+                                <span class="info-value"><span class="status-badge status-delivered">Delivered</span></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Payment Status:</span>
+                                <span class="info-value"><span class="status-badge payment-paid">Paid</span></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Payment Method:</span>
+                                <span class="info-value">Credit Card (Visa ending in 4242)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="customer-info-section">
+                        <h4>Customer Information</h4>
+                        <div class="customer-details">
+                            <div class="customer-avatar">
+                                <img src="https://via.placeholder.com/60" alt="John Smith">
+                            </div>
+                            <div class="customer-data">
+                                <h5>John Smith</h5>
+                                <p><i class="fas fa-envelope"></i> john.smith@example.com</p>
+                                <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                                <p><i class="fas fa-shopping-bag"></i> 5 previous orders</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="shipping-info-section">
+                        <h4>Shipping Address</h4>
+                        <div class="address-details">
+                            <p>John Smith</p>
+                            <p>123 Main Street</p>
+                            <p>Apt 4B</p>
+                            <p>New York, NY 10001</p>
+                            <p>United States</p>
+                        </div>
+                    </div>
+                    
+                    <div class="billing-info-section">
+                        <h4>Billing Address</h4>
+                        <div class="address-details">
+                            <p>John Smith</p>
+                            <p>123 Main Street</p>
+                            <p>Apt 4B</p>
+                            <p>New York, NY 10001</p>
+                            <p>United States</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-items-section">
+                    <h4>Order Items</h4>
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="https://via.placeholder.com/50" alt="Product">
+                                        <div>
+                                            <h5>Wireless Headphones</h5>
+                                            <span>SKU: WH-1001-BLK</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$59.99</td>
+                                <td>1</td>
+                                <td>$59.99</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="https://via.placeholder.com/50" alt="Product">
+                                        <div>
+                                            <h5>Smartphone Case</h5>
+                                            <span>SKU: SC-2045-RED</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$24.99</td>
+                                <td>1</td>
+                                <td>$24.99</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-info">
+                                        <img src="https://via.placeholder.com/50" alt="Product">
+                                        <div>
+                                            <h5>USB-C Charging Cable</h5>
+                                            <span>SKU: CC-3010-WHT</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$14.99</td>
+                                <td>1</td>
+                                <td>$14.99</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" class="text-right">Subtotal:</td>
+                                <td>$99.97</td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-right">Shipping:</td>
+                                <td>$8.99</td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-right">Tax:</td>
+                                <td>$19.54</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td colspan="3" class="text-right">Total:</td>
+                                <td>$128.50</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                
+                <div class="order-timeline">
+                    <h4>Order Timeline</h4>
+                    <div class="timeline">
+                        <div class="timeline-item completed">
+                            <div class="timeline-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h5>Order Placed</h5>
+                                <p>May 15, 2023 10:30 AM</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item completed">
+                            <div class="timeline-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h5>Payment Confirmed</h5>
+                                <p>May 15, 2023 10:32 AM</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item completed">
+                            <div class="timeline-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h5>Processing</h5>
+                                <p>May 15, 2023 11:45 AM</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item completed">
+                            <div class="timeline-icon">
+                                <i class="fas fa-shipping-fast"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h5>Shipped</h5>
+                                <p>May 16, 2023 9:20 AM</p>
+                                <span class="tracking-number">Tracking #: TRK123456789</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item completed">
+                            <div class="timeline-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h5>Delivered</h5>
+                                <p>May 18, 2023 2:15 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="status-update">
+                    <select>
+                        <option value="">Update Status</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <button class="update-btn">Update</button>
+                </div>
+                <div class="action-buttons">
+                    <button class="print-btn"><i class="fas fa-print"></i> Print</button>
+                    <button class="email-btn"><i class="fas fa-envelope"></i> Email</button>
+                    <button class="cancel-btn">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Select all checkbox functionality
+        document.getElementById('select-all').addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('.order-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+
+        // View order details
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById('orderDetailsModal').style.display = 'flex';
+            });
+        });
+
+        // Close modal
+        document.querySelector('.close-btn').addEventListener('click', () => {
+            document.getElementById('orderDetailsModal').style.display = 'none';
+        });
+
+        document.querySelector('.cancel-btn').addEventListener('click', () => {
+            document.getElementById('orderDetailsModal').style.display = 'none';
+        });
+
+        // Edit button functionality (just an alert for demo)
+        document.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('Edit order functionality would open here');
+            });
+        });
+
+        // More options button functionality (just an alert for demo)
+        document.querySelectorAll('.more-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('More options menu would open here');
+            });
+        });
+    </script>
+</body>
+</html>

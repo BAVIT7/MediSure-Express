@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Management</title>
+    <link rel="stylesheet" href="customer-management.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="customer-container">
+        <div class="customer-header">
+            <h2>Customer Management</h2>
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Search customers...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+            </div>
+        </div>
+
+   
+
+        <div class="customer-stats">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>Total Customers</h3>
+                    <p>1,248</p>
+                </div>
+            </div>
+          
+               
+            
+           
+           
+        </div>
+
+        <div class="table-container">
+            <table class="customer-table">
+                <thead>
+                    <tr>
+                        <th>
+                            <input type="checkbox" id="select-all">
+                        </th>
+                        <th>Customer ID</th>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Orders</th>
+                        
+                    
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="customer-checkbox">
+                        </td>
+                        <td>#CUST-1001</td>
+                        <td>
+                            <div class="customer-info">
+                                <img src="https://via.placeholder.com/40" alt="Customer">
+                                <div>
+                                    <h4>John Smith</h4>
+                                    <span>Member since May 2022</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>john.smith@gmail.com</td>
+                        <td>+1 (555) 123-4567</td>
+                        <td class="address-cell">123 Main Street, Apt 4B, New York, NY 10001, USA</td>
+                        <td>24</td>
+                      
+                     
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="customer-checkbox">
+                        </td>
+                        <td>#CUST-1002</td>
+                        <td>
+                            <div class="customer-info">
+                                <img src="https://via.placeholder.com/40" alt="Customer">
+                                <div>
+                                    <h4>Sarah Johnson</h4>
+                                    <span>Member since Jan 2023</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>sarah.johnson@gmail.com</td>
+                        <td>+1 (555) 987-6543</td>
+                        <td class="address-cell">456 Oak Avenue, San Francisco, CA 94102, USA</td>
+                        <td>8</td>
+                       
+                      
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="customer-checkbox">
+                        </td>
+                        <td>#CUST-1003</td>
+                        <td>
+                            <div class="customer-info">
+                                <img src="https://via.placeholder.com/40" alt="Customer">
+                                <div>
+                                    <h4>Michael Brown</h4>
+                                    <span>Member since Nov 2021</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>michael.brown@gmail.com</td>
+                        <td>+1 (555) 234-5678</td>
+                        <td class="address-cell">789 Pine Street, Chicago, IL 60601, USA</td>
+                        <td>42</td>
+                       
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="customer-checkbox">
+                        </td>
+                        <td>#CUST-1004</td>
+                        <td>
+                            <div class="customer-info">
+                                <img src="https://via.placeholder.com/40" alt="Customer">
+                                <div>
+                                    <h4>Emily Davis</h4>
+                                    <span>Member since Apr 2023</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>emily.davis@gmail.com</td>
+                        <td>+1 (555) 345-6789</td>
+                        <td class="address-cell">321 Maple Road, Austin, TX 78701, USA</td>
+                        <td>3</td>
+                       
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="customer-checkbox">
+                        </td>
+                        <td>#CUST-1005</td>
+                        <td>
+                            <div class="customer-info">
+                                <img src="https://via.placeholder.com/40" alt="Customer">
+                                <div>
+                                    <h4>Robert Wilson</h4>
+                                    <span>Member since Aug 2020</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>robert.wilson@gmail.com</td>
+                        <td>+1 (555) 456-7890</td>
+                        <td class="address-cell">654 Cedar Lane, Seattle, WA 98101, USA</td>
+                        <td>0</td>
+                       
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+       
+            <div class="pagination">
+                <span class="page-info">Showing 1-5 of 1,248 customers</span>
+                <div class="page-buttons">
+                    <button class="page-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">...</button>
+                    <button class="page-btn">250</button>
+                    <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Details Modal -->
+    <div class="modal" id="customerDetailsModal">
+        <div class="modal-content customer-details-modal">
+            <div class="modal-header">
+                <h3>Customer Details</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="customer-profile">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <img src="https://via.placeholder.com/100" alt="John Smith">
+                        </div>
+                        <div class="profile-info">
+                            <h2>John Smith</h2>
+                            <p class="customer-id">#CUST-1001</p>
+                            <p class="member-since">Member since May 15, 2022</p>
+                            <div class="profile-badges">
+                                <span class="profile-badge active">Active</span>
+                                <span class="profile-badge loyal">Loyal Customer</span>
+                            </div>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-value">24</span>
+                                <span class="stat-label">Orders</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">$1,248</span>
+                                <span class="stat-label">Total Spent</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">4.8</span>
+                                <span class="stat-label">Avg. Rating</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-tabs">
+                        <button class="tab-btn active" data-tab="contact">Contact Info</button>
+                        <button class="tab-btn" data-tab="orders">Order History</button>
+                        <button class="tab-btn" data-tab="activity">Activity</button>
+                        <button class="tab-btn" data-tab="notes">Notes</button>
+                    </div>
+
+                    <div class="tab-content active" id="contact">
+                        <div class="contact-grid">
+                            <div class="contact-section">
+                                <h4>Contact Information</h4>
+                                <div class="contact-details">
+                                    <div class="contact-item">
+                                        <span class="contact-label">Email:</span>
+                                        <span class="contact-value">john.smith@gmail.com</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <span class="contact-label">Phone:</span>
+                                        <span class="contact-value">+1 (555) 123-4567</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <span class="contact-label">Alternative Email:</span>
+                                        <span class="contact-value">john.s.business@gmail.com</span>
+                                    </div>
+                                    <div class="contact-item">
+                                        <span class="contact-label">Alternative Phone:</span>
+                                        <span class="contact-value">+1 (555) 987-6543</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="address-section">
+                                <h4>Shipping Address</h4>
+                                <div class="address-details">
+                                    <p>John Smith</p>
+                                    <p>123 Main Street</p>
+                                    <p>Apt 4B</p>
+                                    <p>New York, NY 10001</p>
+                                    <p>United States</p>
+                                </div>
+                            </div>
+                            
+                            <div class="address-section">
+                                <h4>Billing Address</h4>
+                                <div class="address-details">
+                                    <p>John Smith</p>
+                                    <p>123 Main Street</p>
+                                    <p>Apt 4B</p>
+                                    <p>New York, NY 10001</p>
+                                    <p>United States</p>
+                                </div>
+                            </div>
+                            
+                            <div class="preferences-section">
+                                <h4>Preferences</h4>
+                                <div class="preferences-details">
+                                    <div class="preference-item">
+                                        <span class="preference-label">Email Marketing:</span>
+                                        <span class="preference-value">Subscribed</span>
+                                    </div>
+                                    <div class="preference-item">
+                                        <span class="preference-label">SMS Notifications:</span>
+                                        <span class="preference-value">Opted Out</span>
+                                    </div>
+                                    <div class="preference-item">
+                                        <span class="preference-label">Preferred Language:</span>
+                                        <span class="preference-value">English</span>
+                                    </div>
+                                    <div class="preference-item">
+                                        <span class="preference-label">Currency:</span>
+                                        <span class="preference-value">USD ($)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="orders">
+                        <div class="recent-orders">
+                            <h4>Recent Orders</h4>
+                            <table class="orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Date</th>
+                                        <th>Items</th>
+                                        <th>Total</th>
+                                       
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#ORD-2305</td>
+                                        <td>May 15, 2023</td>
+                                        <td>3 items</td>
+                                        <td>$128.50</td>
+                                       
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-2290</td>
+                                        <td>Apr 28, 2023</td>
+                                        <td>1 item</td>
+                                        <td>$59.99</td>
+                                      
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-2275</td>
+                                        <td>Apr 10, 2023</td>
+                                        <td>2 items</td>
+                                        <td>$85.25</td>
+                                       
+
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="view-all-link">
+                                <a href="#">View all 24 orders</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="activity">
+                        <div class="activity-timeline">
+                            <h4>Recent Activity</h4>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-icon order">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h5>Placed Order #ORD-2305</h5>
+                                        <p>May 15, 2023 10:30 AM</p>
+                                        <span class="timeline-details">3 items totaling $128.50</span>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-icon login">
+                                        <i class="fas fa-sign-in-alt"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h5>Logged In</h5>
+                                        <p>May 15, 2023 10:15 AM</p>
+                                        <span class="timeline-details">From Chrome on Windows</span>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-icon cart">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h5>Added Items to Cart</h5>
+                                        <p>May 15, 2023 10:20 AM</p>
+                                        <span class="timeline-details">Added 3 items to cart</span>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-icon review">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h5>Left a Review</h5>
+                                        <p>Apr 30, 2023 2:45 PM</p>
+                                        <span class="timeline-details">5-star review for Wireless Headphones</span>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-icon order">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h5>Placed Order #ORD-2290</h5>
+                                        <p>Apr 28, 2023 11:20 AM</p>
+                                        <span class="timeline-details">1 item totaling $59.99</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="view-all-link">
+                                <a href="#">View all activity</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="notes">
+                        <div class="customer-notes">
+                            <h4>Customer Notes</h4>
+                            <div class="notes-list">
+                                <div class="note-item">
+                                    <div class="note-header">
+                                        <span class="note-author">Sarah (Support)</span>
+                                        <span class="note-date">May 16, 2023</span>
+                                    </div>
+                                    <div class="note-content">
+                                        <p>Customer called about order #ORD-2305. They wanted to confirm delivery date. Informed them it should arrive by May 20.</p>
+                                    </div>
+                                </div>
+                                <div class="note-item">
+                                    <div class="note-header">
+                                        <span class="note-author">Michael (Sales)</span>
+                                        <span class="note-date">Apr 15, 2023</span>
+                                    </div>
+                                    <div class="note-content">
+                                        <p>Discussed upcoming summer promotion with customer. They expressed interest in our new headphone models.</p>
+                                    </div>
+                                </div>
+                                <div class="note-item">
+                                    <div class="note-header">
+                                        <span class="note-author">Jessica (Support)</span>
+                                        <span class="note-date">Mar 10, 2023</span>
+                                    </div>
+                                    <div class="note-content">
+                                        <p>Customer had an issue with their account login. Reset their password and verified they could access their account.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="add-note">
+                                <h5>Add a Note</h5>
+                                <textarea placeholder="Type your note here..."></textarea>
+                                <button class="add-note-btn">Add Note</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="status-update">
+                    <select>
+                        <option value="">Update Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="blocked">Blocked</option>
+                    </select>
+                    <button class="update-btn">Update</button>
+                </div>
+                <div class="action-buttons">
+                    <button class="email-btn"><i class="fas fa-envelope"></i> Email</button>
+                    <button class="edit-customer-btn"><i class="fas fa-edit"></i> Edit</button>
+                    <button class="cancel-btn">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Select all checkbox functionality
+        document.getElementById('select-all').addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('.customer-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+
+        // View customer details
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById('customerDetailsModal').style.display = 'flex';
+            });
+        });
+
+        // Close modal
+        document.querySelector('.close-btn').addEventListener('click', () => {
+            document.getElementById('customerDetailsModal').style.display = 'none';
+        });
+
+        document.querySelector('.cancel-btn').addEventListener('click', () => {
+            document.getElementById('customerDetailsModal').style.display = 'none';
+        });
+
+        // Tab switching functionality
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all tabs and content
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                button.classList.add('active');
+                const tabId = button.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Edit button functionality (just an alert for demo)
+        document.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('Edit customer functionality would open here');
+            });
+        });
+
+        // More options button functionality (just an alert for demo)
+        document.querySelectorAll('.more-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('More options menu would open here');
+            });
+        });
+    </script>
+</body>
+</html>
+

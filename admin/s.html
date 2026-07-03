@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+  
+     <link rel="stylesheet" href="styles.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+<body>
+    <div class="container" style="display: flex;">
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-chart-pie"></i>
+                <span>Medisure Express</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="active">
+                    <a href="#" onclick="loadPage('t.html',this); return false;">
+                        <i class="fas fa-th-large"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="loadPage('in.html',this); return false;">
+                        <i class="fas fa-box"></i>
+                        <span>Inventory</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="loadPage('ordermanagement.html',this); return false;">
+                        <i class="fas fa-cog"></i>
+                        <span>Order Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="loadPage('customers.html',this); return false;">
+                        <i class="fas fa-user-friends"></i>
+                        <span>Customers</span>
+                    </a>
+                </li>
+        
+            </ul>
+        </div>
+        <div id="content" style="flex-grow: 1; ">
+            <!-- Content will be loaded here -->
+        </div>
+    </div>
+
+
+</body>
+<script src="script.js"></script>
+</html>
